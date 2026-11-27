@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://ba2h60dmkgaoe"]
+
+[ext_resource type="Script" uid="uid://cy4elacuv1gq1" path="res://Scenes/player.gd" id="1_v0iea"]
+[ext_resource type="PackedScene" uid="uid://dap4gt85xsw03" path="res://Scenes/Arm.tscn" id="2_cvnsp"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_x2rnr"]
+
+[node name="player" type="CharacterBody3D" unique_id=1638584729]
+collision_layer = 2
+script = ExtResource("1_v0iea")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=104023974]
+shape = SubResource("CapsuleShape3D_x2rnr")
+
+[node name="Head" type="Node3D" parent="." unique_id=1459694344]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.51374996, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head" unique_id=519293437]
+
+[node name="Arm" parent="." unique_id=1307778808 instance=ExtResource("2_cvnsp")]
