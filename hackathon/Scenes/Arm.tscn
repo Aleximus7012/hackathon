@@ -1,10 +1,13 @@
 [gd_scene format=3 uid="uid://dap4gt85xsw03"]
 
 [ext_resource type="Texture2D" uid="uid://dwie6lf3u51xf" path="res://Assets/2D/Hand_1.png" id="1_11vx0"]
+[ext_resource type="Script" uid="uid://dkdwhr2i0vqy5" path="res://Scenes/arm.gd" id="1_lq68m"]
 [ext_resource type="Texture2D" uid="uid://stkhg4jubuy7" path="res://Assets/2D/Hand_2.png" id="2_nok0j"]
 [ext_resource type="Texture2D" uid="uid://dh47vjtm8r3rh" path="res://Assets/2D/Fist.png" id="3_lq68m"]
+[ext_resource type="Texture2D" uid="uid://bxismqo2ltnb6" path="res://Assets/2D/Fist_no_blood.png" id="4_ir4dn"]
+[ext_resource type="AudioStream" uid="uid://dntknve7yis5y" path="res://sound_effects/HacPunch_v1.mp3" id="6_ir4dn"]
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_x2rnr"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_3spu2"]
 animations = [{
 "frames": [{
 "duration": 1.0,
@@ -19,14 +22,135 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": ExtResource("4_ir4dn")
+}, {
+"duration": 1.0,
 "texture": ExtResource("3_lq68m")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"Punch",
 "speed": 5.0
 }]
 
+[sub_resource type="Animation" id="Animation_r5mgj"]
+resource_name = "Idle"
+length = 0.8
+loop_mode = 2
+step = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [&"Idle", &"Idle"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(850, 437), Vector2(850, 437)]
+}
+
+[sub_resource type="Animation" id="Animation_ynlsh"]
+resource_name = "Punch"
+length = 0.4
+step = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [&"Punch", &"Punch"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 0]
+}
+
+[sub_resource type="Animation" id="Animation_7oafo"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"default"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(850, 437)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ynlsh"]
+_data = {
+&"Idle": SubResource("Animation_r5mgj"),
+&"Punch": SubResource("Animation_ynlsh"),
+&"RESET": SubResource("Animation_7oafo")
+}
+
 [node name="Arm" type="Node3D" unique_id=1307778808]
+script = ExtResource("1_lq68m")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=373389467]
 
@@ -36,9 +160,15 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CanvasLayer/Control" unique_id=1417797375]
-position = Vector2(815.00006, 431)
-scale = Vector2(0.119572826, 0.09996498)
-sprite_frames = SubResource("SpriteFrames_x2rnr")
-animation = &"Idle"
-frame_progress = 0.5954865
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CanvasLayer/Control" unique_id=1284519975]
+position = Vector2(850, 437)
+scale = Vector2(0.115779676, 0.11577969)
+sprite_frames = SubResource("SpriteFrames_3spu2")
+frame = 0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1702830767]
+root_node = NodePath("../CanvasLayer/Control/AnimatedSprite2D")
+libraries/ = SubResource("AnimationLibrary_ynlsh")
+
+[node name="HacPunchV1" type="AudioStreamPlayer" parent="." unique_id=1603618275]
+stream = ExtResource("6_ir4dn")

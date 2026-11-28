@@ -10,8 +10,8 @@ config_version=5
 
 [application]
 
-config/name="hackathon"
-run/main_scene="uid://daw013iew0ocn"
+config/name="Hackathon ESP32"
+run/main_scene="res://Scenes/Main.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 

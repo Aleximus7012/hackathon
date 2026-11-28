@@ -6,6 +6,7 @@
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_x2rnr"]
 
 [node name="player" type="CharacterBody3D" unique_id=1638584729]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.058698535, 0)
 collision_layer = 2
 script = ExtResource("1_v0iea")
 
@@ -13,7 +14,7 @@ script = ExtResource("1_v0iea")
 shape = SubResource("CapsuleShape3D_x2rnr")
 
 [node name="Head" type="Node3D" parent="." unique_id=1459694344]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.51374996, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7839384, 0)
 
 [node name="Camera3D" type="Camera3D" parent="Head" unique_id=519293437]
 
